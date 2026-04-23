@@ -7,7 +7,7 @@ import osdp_sys
 import time
 import queue
 import threading
-from typing import Callable, Tuple
+from typing import List, Callable, Tuple
 
 from .helpers import PDInfo, PdId
 from .constants import Capability, LibFlag, LogLevel
@@ -15,7 +15,7 @@ from .constants import Capability, LibFlag, LogLevel
 class ControlPanel():
     def __init__(
             self,
-            pd_info_list: list[PDInfo],
+            pd_info_list: List[PDInfo],
             log_level: LogLevel=LogLevel.Info,
             event_handler: Callable[[int, dict], int]=None,
             command_completion_handler: Callable[[int, dict, int], None]=None
